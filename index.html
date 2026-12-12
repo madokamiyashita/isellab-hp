@@ -158,7 +158,7 @@
   }
 
   /* contact */
-  .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
   .contact-box{border:1px solid var(--line);border-radius:16px;padding:32px 30px;background:#fff}
   .contact-box.lead-box{background:var(--sky2)}
   .contact-box .k{font-size:13px;color:var(--blue);font-weight:700;letter-spacing:.06em;margin-bottom:10px}
@@ -170,6 +170,9 @@
   footer{background:var(--navy);color:#cdddee;padding:44px 0 36px;font-size:13px}
   footer .logo{color:#fff;margin-bottom:14px}
   footer .disc{opacity:.7;line-height:1.85;max-width:760px;margin-bottom:18px}
+  footer .flinks{display:flex;flex-wrap:wrap;gap:18px;margin:2px 0 20px}
+  footer .flinks a{color:#cdddee;opacity:.88;font-size:13px;border-bottom:1px solid rgba(255,255,255,.25);padding-bottom:1px}
+  footer .flinks a:hover{opacity:1;border-color:#5fb0e6}
   footer .copy{opacity:.55;font-size:12px}
 </style>
 </head>
@@ -180,8 +183,8 @@
     <div class="logo"><span class="i">i</span>SELLab</div>
     <ul>
       <li><a href="#news">お知らせ</a></li>
-      <li><a href="#program">事業について</a></li>
-      <li><a href="#mission">ミッション</a></li>
+      <li><a href="#program">成長外来</a></li>
+      <li><a href="#personal">パーソナルドクター</a></li>
       <li><a href="#company">会社概要</a></li>
       <li><a href="#contact">お問い合わせ</a></li>
     </ul>
@@ -244,6 +247,72 @@
     </div>
     <div class="note">
       ※ 成長には個人差があり、本プログラムは身長の伸びを保証するものではありません。評価の結果によっては、専門医療機関での追加評価をご提案する場合があります。診療の実施主体は提携医療機関です。
+    </div>
+  </div>
+</section>
+
+<!-- PERSONAL DOCTOR -->
+<section id="personal" style="background:var(--sky2)">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">Personal Doctor</span>
+      <h2>パーソナルドクター（予防医学・健康相談）</h2>
+    </div>
+    <p class="lead">産業医としての知見を活かし、<strong>予防医学・栄養・サプリメント・健康</strong>に関するお悩みに、医師が相談にのるサービスです。病気になってからではなく、日々の健康づくりや「ちょっと気になること」を、気軽に相談できる窓口を目指しています。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num">✓</div>
+        <h4>予防医学</h4>
+        <p>生活習慣や健診結果の見方、リスクの考え方など、病気を未然に防ぐ視点でご相談に対応します。</p>
+      </div>
+      <div class="card">
+        <div class="num">✓</div>
+        <h4>栄養・サプリメント</h4>
+        <p>日々の食事や栄養、サプリメントの選び方・使い方の悩みを、医師の視点で一緒に整理します。</p>
+      </div>
+      <div class="card">
+        <div class="num">✓</div>
+        <h4>健康全般の相談</h4>
+        <p>「どこに相談すればいいかわからない」健康の悩みを、まずは受け止める窓口になります。</p>
+      </div>
+    </div>
+    <div class="note">
+      ※ 本サービスは、健康に関する相談・助言を行うものであり、特定の病気の診断・治療を目的とした医療行為ではありません。治療が必要な場合は、適切な医療機関の受診をご案内します。かかりつけ医に代わるものではありません。
+    </div>
+    <div style="margin-top:22px">
+      <!-- ↓ href="#" を 問い合わせフォーム or mailto に差し替えてください -->
+      <a class="btn" href="#contact">相談について問い合わせる</a>
+    </div>
+  </div>
+</section>
+
+<!-- MEDICAL SUPERVISION -->
+<section id="supervision">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="en">Medical Supervision</span>
+      <h2>医師監修</h2>
+    </div>
+    <p class="lead">健康食品・サプリメント、ヘルスケア商品、記事や広告表現などについて、<strong>医学的な正確性を医師の視点で確認・監修</strong>します。つくり手の「安心して届けたい」を、専門家の視点で支えます。</p>
+    <div class="cards">
+      <div class="card">
+        <div class="num">✓</div>
+        <h4>サプリ・健康食品</h4>
+        <p>成分や訴求内容を医学的な観点から確認し、監修します。</p>
+      </div>
+      <div class="card">
+        <div class="num">✓</div>
+        <h4>ヘルスケア商品・サービス</h4>
+        <p>商品やプログラムの設計・説明について、医師の視点で助言します。</p>
+      </div>
+      <div class="card">
+        <div class="num">✓</div>
+        <h4>記事・コンテンツ</h4>
+        <p>健康に関する記事や表現を、正確性の観点からチェック・監修します。</p>
+      </div>
+    </div>
+    <div class="note">
+      ※ 監修は医学的な観点からの確認であり、商品・サービスの効果・効能を保証するものではありません。監修の範囲は個別にご相談のうえ決定します。
     </div>
   </div>
 </section>
@@ -312,9 +381,16 @@
     </div>
     <div class="contact-grid">
       <div class="contact-box">
-        <div class="k">クリニック・法人の皆さまへ</div>
-        <h4>プログラム導入のご相談</h4>
-        <p>こども成長外来「GrowthLab」の導入・提携に関するご相談を承っています。</p>
+        <div class="k">個人の皆さまへ</div>
+        <h4>パーソナルドクターのご相談</h4>
+        <p>予防医学・栄養・健康に関するご相談を承っています。</p>
+        <!-- ↓ href="#" を 問い合わせフォーム or mailto に差し替えてください -->
+        <a class="btn" href="#">お問い合わせはこちら</a>
+      </div>
+      <div class="contact-box">
+        <div class="k">企業・クリニック・法人の皆さまへ</div>
+        <h4>導入・医師監修のご相談</h4>
+        <p>こども成長外来「GrowthLab」の導入・提携、商品やコンテンツの医師監修に関するご相談を承っています。</p>
         <!-- ↓ href="#" を 問い合わせフォーム or mailto に差し替えてください -->
         <a class="btn" href="#">お問い合わせはこちら</a>
       </div>
@@ -332,6 +408,11 @@
 <footer>
   <div class="wrap">
     <div class="logo"><span style="color:#5fb0e6">i</span>SELLab</div>
+    <nav class="flinks">
+      <a href="/tokusho.html">特定商取引法に基づく表記</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+      <a href="/terms.html">利用規約</a>
+    </nav>
     <p class="disc">本ページは株式会社iSELLabの事業に関する情報提供を目的としたものであり、特定の治療の効果を保証するものではありません。こども成長外来プログラムの診療は、提携医療機関の医療体制のもとで実施されます。</p>
     <p class="copy">© 2026 iSELLab Inc. All rights reserved.</p>
   </div>
