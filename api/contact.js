@@ -1,22 +1,22 @@
-// /api/contact.js  — Vercel Serverless Function
-// 依存: Resend SDK  →  npm install resend  (package.json に追加)
-// 環境変数: RESEND_API_KEY (Vercel > Settings > Environment Variables に設定)
+// /api/contact.js — Vercel Serverless Function
+// 依存: resend (package.json に記載)
+// 環境変数: RESEND_API_KEY（Vercel > Settings > Environment Variables に設定済み）
 
 const { Resend } = require('resend');
 
-const NOTIFY_TO  = 'info@isellab.co.jp'; // 通知受信先（変更可）
-const FROM_ADDR  = 'iSELLab <info@isellab.co.jp>'; // 送信元（ドメイン認証済みであること）
+const NOTIFY_TO = 'info@isellab.co.jp';            // 通知の受信先
+const FROM_ADDR = 'iSELLab <info@isellab.co.jp>';  // 送信元（Resendでドメイン認証済み）
 
 export default async function handler(req, res) {
   if (req.method !== 'POST') {
     return res.status(405).json({ ok: false, error: 'Method not allowed' });
   }
 
-  const { name, company, email, category, message } = req.body || {};
+  const { category, name, company, email, message } = req.body || {};
 
   // バリデーション
-  if (!name || !email || !category || !message) {
-    return res.status(400).json({ ok: false, error: '必須項目が不足しています。' });
+  if (!category || !name || !email || !message) {
+    return res.status(400).json({ ok: false, error: '必須項目が入力されていません。' });
   }
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ ok: false, error: 'メールアドレスの形式が正しくありません。' });
@@ -25,52 +25,52 @@ export default async function handler(req, res) {
   const resend = new Resend(process.env.RESEND_API_KEY);
 
   try {
-    // ① 管理者（info@isellab.co.jp）への通知メール
+    // ① 管理者（info@isellab.co.jp）への通知
     await resend.emails.send({
       from: FROM_ADDR,
-      to:   NOTIFY_TO,
+      to: NOTIFY_TO,
       reply_to: email,
-      subject: `【お問い合わせ】${category} — ${name}`,
+      subject: `【お問い合わせ】${category} — ${name} 様`,
       html: `
-        <h2 style="color:#0A2540">新しいお問い合わせが届きました</h2>
-        <table style="border-collapse:collapse;width:100%;max-width:600px;font-family:sans-serif;font-size:14px">
-          <tr><th style="text-align:left;padding:10px 16px;background:#F0F8FF;border:1px solid #E0F2FE;width:140px">お名前</th>
-              <td style="padding:10px 16px;border:1px solid #E0F2FE">${esc(name)}</td></tr>
-          <tr><th style="text-align:left;padding:10px 16px;background:#F0F8FF;border:1px solid #E0F2FE">会社名</th>
-              <td style="padding:10px 16px;border:1px solid #E0F2FE">${esc(company || '（未記入）')}</td></tr>
-          <tr><th style="text-align:left;padding:10px 16px;background:#F0F8FF;border:1px solid #E0F2FE">メール</th>
-              <td style="padding:10px 16px;border:1px solid #E0F2FE">${esc(email)}</td></tr>
-          <tr><th style="text-align:left;padding:10px 16px;background:#F0F8FF;border:1px solid #E0F2FE">種別</th>
-              <td style="padding:10px 16px;border:1px solid #E0F2FE">${esc(category)}</td></tr>
-          <tr><th style="text-align:left;padding:10px 16px;background:#F0F8FF;border:1px solid #E0F2FE;vertical-align:top">内容</th>
-              <td style="padding:10px 16px;border:1px solid #E0F2FE;white-space:pre-wrap">${esc(message)}</td></tr>
-        </table>
+        <div style="font-family:sans-serif;max-width:600px;color:#283a4d">
+          <h2 style="color:#17345a;font-size:19px">新しいお問い合わせが届きました</h2>
+          <table style="border-collapse:collapse;width:100%;font-size:14px;margin-top:12px">
+            <tr><th style="text-align:left;padding:10px 16px;background:#eaf4fc;border:1px solid #dce7f1;width:150px;color:#17345a">種別</th>
+                <td style="padding:10px 16px;border:1px solid #dce7f1">${esc(category)}</td></tr>
+            <tr><th style="text-align:left;padding:10px 16px;background:#eaf4fc;border:1px solid #dce7f1;color:#17345a">お名前</th>
+                <td style="padding:10px 16px;border:1px solid #dce7f1">${esc(name)}</td></tr>
+            <tr><th style="text-align:left;padding:10px 16px;background:#eaf4fc;border:1px solid #dce7f1;color:#17345a">会社名・クリニック名</th>
+                <td style="padding:10px 16px;border:1px solid #dce7f1">${esc(company || '（未記入）')}</td></tr>
+            <tr><th style="text-align:left;padding:10px 16px;background:#eaf4fc;border:1px solid #dce7f1;color:#17345a">メール</th>
+                <td style="padding:10px 16px;border:1px solid #dce7f1">${esc(email)}</td></tr>
+            <tr><th style="text-align:left;padding:10px 16px;background:#eaf4fc;border:1px solid #dce7f1;color:#17345a;vertical-align:top">内容</th>
+                <td style="padding:10px 16px;border:1px solid #dce7f1;white-space:pre-wrap">${esc(message)}</td></tr>
+          </table>
+        </div>
       `,
     });
 
-    // ② 送信者への自動返信メール
+    // ② 送信者への自動返信
     await resend.emails.send({
       from: FROM_ADDR,
-      to:   email,
+      to: email,
       subject: '【iSELLab】お問い合わせを受け付けました',
       html: `
-        <div style="font-family:sans-serif;max-width:600px;color:#1E293B">
-          <h2 style="color:#0A2540;font-size:20px">${esc(name)} 様</h2>
-          <p style="line-height:1.8">この度はiSELLabへお問い合わせいただきありがとうございます。<br>
-          以下の内容でお問い合わせを受け付けました。<br>
-          担当者より改めてご連絡いたします。</p>
-          <hr style="border:none;border-top:1px solid #E0F2FE;margin:24px 0">
+        <div style="font-family:sans-serif;max-width:600px;color:#283a4d;line-height:1.8">
+          <h2 style="color:#17345a;font-size:20px">${esc(name)} 様</h2>
+          <p>この度は株式会社iSELLabへお問い合わせいただき、誠にありがとうございます。<br>
+          以下の内容でお問い合わせを受け付けました。担当者より改めてご連絡いたします。</p>
+          <hr style="border:none;border-top:1px solid #dce7f1;margin:22px 0">
           <table style="border-collapse:collapse;width:100%;font-size:14px">
-            <tr><th style="text-align:left;padding:10px 16px;background:#F0F8FF;border:1px solid #E0F2FE;width:140px">お名前</th>
-                <td style="padding:10px 16px;border:1px solid #E0F2FE">${esc(name)}</td></tr>
-            <tr><th style="text-align:left;padding:10px 16px;background:#F0F8FF;border:1px solid #E0F2FE">種別</th>
-                <td style="padding:10px 16px;border:1px solid #E0F2FE">${esc(category)}</td></tr>
-            <tr><th style="text-align:left;padding:10px 16px;background:#F0F8FF;border:1px solid #E0F2FE;vertical-align:top">内容</th>
-                <td style="padding:10px 16px;border:1px solid #E0F2FE;white-space:pre-wrap">${esc(message)}</td></tr>
+            <tr><th style="text-align:left;padding:10px 16px;background:#eaf4fc;border:1px solid #dce7f1;width:150px;color:#17345a">種別</th>
+                <td style="padding:10px 16px;border:1px solid #dce7f1">${esc(category)}</td></tr>
+            <tr><th style="text-align:left;padding:10px 16px;background:#eaf4fc;border:1px solid #dce7f1;color:#17345a;vertical-align:top">内容</th>
+                <td style="padding:10px 16px;border:1px solid #dce7f1;white-space:pre-wrap">${esc(message)}</td></tr>
           </table>
-          <p style="font-size:12px;color:#94A3B8;margin-top:32px">
-            このメールはiSELLab（info@isellab.co.jp）が自動送信しています。<br>
-            このメールへの返信は受け付けていません。
+          <p style="font-size:12px;color:#5d7488;margin-top:28px">
+            ※ このメールは自動送信されています。<br>
+            ※ お心当たりのない場合は、お手数ですがこのメールを破棄してください。<br><br>
+            株式会社iSELLab　info@isellab.co.jp
           </p>
         </div>
       `,
