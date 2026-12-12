@@ -166,6 +166,33 @@
   .contact-box p{font-size:14.5px;color:var(--mut);margin-bottom:18px}
   @media(max-width:720px){.contact-grid{grid-template-columns:1fr}}
 
+  /* contact form */
+  .form-wrap{margin-top:40px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:40px 40px;box-shadow:0 10px 30px rgba(23,52,90,.05)}
+  .form-wrap h3{font-size:19px;color:var(--navy);font-weight:700;margin-bottom:6px}
+  .form-wrap .form-sub{font-size:14px;color:var(--mut);margin-bottom:26px}
+  .fg{margin-bottom:18px}
+  .fg label{display:block;font-size:13.5px;color:var(--navy);font-weight:600;margin-bottom:7px}
+  .fg .req{color:#d9534f;font-size:12px;margin-left:4px}
+  .fg input,.fg select,.fg textarea{
+    width:100%;border:1px solid var(--line);border-radius:10px;padding:12px 14px;
+    font-size:15px;font-family:inherit;color:var(--ink);background:#fff;transition:.15s;
+  }
+  .fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,143,212,.12)}
+  .fg textarea{resize:vertical;min-height:120px;line-height:1.7}
+  .form-submit{
+    width:100%;background:var(--blue);color:#fff;border:none;border-radius:999px;
+    padding:15px;font-size:15.5px;font-weight:700;cursor:pointer;transition:.2s;
+    box-shadow:0 6px 16px rgba(47,143,212,.25);font-family:inherit;
+  }
+  .form-submit:hover{background:var(--navy2)}
+  .form-submit:disabled{opacity:.55;cursor:not-allowed}
+  .form-err{display:none;color:#d9534f;font-size:13.5px;margin-bottom:14px}
+  .form-done{display:none;text-align:center;padding:30px 10px}
+  .form-done .ico{font-size:42px;margin-bottom:14px}
+  .form-done h3{font-size:20px;color:var(--navy);margin-bottom:10px}
+  .form-done p{font-size:14.5px;color:var(--mut);line-height:1.8}
+  @media(max-width:720px){.form-wrap{padding:28px 22px}}
+
   /* footer */
   footer{background:var(--navy);color:#cdddee;padding:44px 0 36px;font-size:13px}
   footer .logo{color:#fff;margin-bottom:14px}
@@ -280,8 +307,7 @@
       ※ 本サービスは、健康に関する相談・助言を行うものであり、特定の病気の診断・治療を目的とした医療行為ではありません。治療が必要な場合は、適切な医療機関の受診をご案内します。かかりつけ医に代わるものではありません。
     </div>
     <div style="margin-top:22px">
-      <!-- ↓ href="#" を 問い合わせフォーム or mailto に差し替えてください -->
-      <a class="btn" href="#contact">相談について問い合わせる</a>
+      <a class="btn" href="#form">相談について問い合わせる</a>
     </div>
   </div>
 </section>
@@ -384,15 +410,13 @@
         <div class="k">個人の皆さまへ</div>
         <h4>パーソナルドクターのご相談</h4>
         <p>予防医学・栄養・健康に関するご相談を承っています。</p>
-        <!-- ↓ href="#" を 問い合わせフォーム or mailto に差し替えてください -->
-        <a class="btn" href="#">お問い合わせはこちら</a>
+        <a class="btn" href="#form">お問い合わせはこちら</a>
       </div>
       <div class="contact-box">
         <div class="k">企業・クリニック・法人の皆さまへ</div>
         <h4>導入・医師監修のご相談</h4>
         <p>こども成長外来「GrowthLab」の導入・提携、商品やコンテンツの医師監修に関するご相談を承っています。</p>
-        <!-- ↓ href="#" を 問い合わせフォーム or mailto に差し替えてください -->
-        <a class="btn" href="#">お問い合わせはこちら</a>
+        <a class="btn" href="#form">お問い合わせはこちら</a>
       </div>
       <div class="contact-box lead-box">
         <div class="k">保護者の皆さまへ</div>
@@ -400,6 +424,58 @@
         <p>内容・料金・ご予約は、提携院ZERO100クリニックにてご案内しています。</p>
         <a class="btn ghost" href="https://zero100-clinic.com/" target="_blank" rel="noopener">提携院ZERO100クリニックへ</a>
       </div>
+    </div>
+
+    <!-- お問い合わせフォーム -->
+    <div class="form-wrap" id="form">
+      <div id="form-done" class="form-done">
+        <div class="ico">✓</div>
+        <h3>送信しました</h3>
+        <p>お問い合わせありがとうございます。<br>ご入力のメールアドレスに確認メールをお送りしました。<br>担当者より改めてご連絡いたします。</p>
+      </div>
+      <form id="contact-form">
+        <h3>フォームからお問い合わせ</h3>
+        <p class="form-sub">個人の皆さま・法人の皆さまからのご相談を承っています。以下のフォームよりお送りください。</p>
+
+        <div class="fg">
+          <label>お問い合わせ種別<span class="req">必須</span></label>
+          <select name="category" required>
+            <option value="" disabled selected>選択してください</option>
+            <option value="パーソナルドクター（予防医学・健康相談）">パーソナルドクター（予防医学・健康相談）</option>
+            <option value="こども成長外来GrowthLabの導入・提携">こども成長外来GrowthLabの導入・提携</option>
+            <option value="商品・コンテンツの医師監修">商品・コンテンツの医師監修</option>
+            <option value="その他">その他</option>
+          </select>
+        </div>
+
+        <div class="fg">
+          <label>お名前<span class="req">必須</span></label>
+          <input type="text" name="name" placeholder="山田 太郎" required>
+        </div>
+
+        <div class="fg">
+          <label>会社名・クリニック名</label>
+          <input type="text" name="company" placeholder="（法人の方のみ）〇〇クリニック">
+        </div>
+
+        <div class="fg">
+          <label>メールアドレス<span class="req">必須</span></label>
+          <input type="email" name="email" placeholder="example@email.com" required>
+        </div>
+
+        <div class="fg">
+          <label>メールアドレス（確認）<span class="req">必須</span></label>
+          <input type="email" name="email2" placeholder="確認のためもう一度ご入力ください" required>
+        </div>
+
+        <div class="fg">
+          <label>お問い合わせ内容<span class="req">必須</span></label>
+          <textarea name="message" placeholder="お問い合わせ内容をご記入ください。" required></textarea>
+        </div>
+
+        <div id="form-err" class="form-err"></div>
+        <button type="submit" class="form-submit" id="form-btn">送信する</button>
+      </form>
     </div>
   </div>
 </section>
@@ -418,5 +494,59 @@
   </div>
 </footer>
 
+<script>
+(function(){
+  var form = document.getElementById('contact-form');
+  var btn  = document.getElementById('form-btn');
+  var err  = document.getElementById('form-err');
+  var done = document.getElementById('form-done');
+  if(!form) return;
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+    err.style.display = 'none';
+
+    var category = form.category.value;
+    var name     = form.name.value.trim();
+    var company  = form.company.value.trim();
+    var email    = form.email.value.trim();
+    var email2   = form.email2.value.trim();
+    var message  = form.message.value.trim();
+
+    if(email !== email2){
+      err.textContent = 'メールアドレスが一致しません。もう一度ご確認ください。';
+      err.style.display = 'block';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = '送信中…';
+
+    fetch('/api/contact', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({category:category, name:name, company:company, email:email, message:message})
+    })
+    .then(function(r){ return r.json(); })
+    .then(function(d){
+      if(d.ok){
+        form.style.display = 'none';
+        done.style.display = 'block';
+      } else {
+        err.textContent = d.error || '送信に失敗しました。しばらく経ってから再度お試しください。';
+        err.style.display = 'block';
+        btn.disabled = false;
+        btn.textContent = '送信する';
+      }
+    })
+    .catch(function(){
+      err.textContent = '通信エラーが発生しました。しばらく経ってから再度お試しください。';
+      err.style.display = 'block';
+      btn.disabled = false;
+      btn.textContent = '送信する';
+    });
+  });
+})();
+</script>
 </body>
 </html>
