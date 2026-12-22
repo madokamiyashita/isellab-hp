@@ -443,6 +443,7 @@
           <select name="category" required>
             <option value="" disabled selected>選択してください</option>
             <option value="パーソナルドクター（予防医学・健康相談）">パーソナルドクター（予防医学・健康相談）</option>
+            <option value="経営チーム向けパーソナルドクター（無料相談）">経営チーム向けパーソナルドクター（無料相談）</option>
             <option value="こども成長外来GrowthLabの導入・提携">こども成長外来GrowthLabの導入・提携</option>
             <option value="商品・コンテンツの医師監修">商品・コンテンツの医師監修</option>
             <option value="その他">その他</option>
@@ -502,6 +503,16 @@
   var err  = document.getElementById('form-err');
   var done = document.getElementById('form-done');
   if(!form) return;
+
+  // 経営チーム向けLP（?from=exec）からの遷移時は種別を自動選択
+  try {
+    if (new URLSearchParams(location.search).get('from') === 'exec') {
+      var sel = form.category;
+      for (var i=0;i<sel.options.length;i++){
+        if (sel.options[i].value.indexOf('経営チーム向け') === 0){ sel.selectedIndex = i; break; }
+      }
+    }
+  } catch(e){}
 
   form.addEventListener('submit', function(e){
     e.preventDefault();
